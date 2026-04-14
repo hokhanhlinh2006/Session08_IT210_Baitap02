@@ -1,0 +1,14 @@
+Phần 1 - Phân tích: Tại sao code đã có kiểm tra bindingResult.hasErrors() và
+ return "employee-form" nhưng hệ thống vẫn quăng lỗi 400 Bad Request và hiển thị trang trắng?
+ Nguyên nhân chính: Sai vị trí của BindingResult
+ Trong Spring MVC, BindingResult phải đặt ngay sau tham số có @Valid
+ Code hiện tại đặt BindingResult sau Model → sai quy tắc
+ Điều gì xảy ra khi sai thứ tự?
+ Spring không bind lỗi vào BindingResult
+ Validation thất bại → Spring ném exception luôn
+ Exception đó là: MethodArgumentNotValidException
+ Vì sao không chạy vào bindingResult.hasErrors()?
+ Vì exception đã xảy ra trước khi method được thực thi hoàn chỉnh
+ → Code trong method (if hasErrors) không được chạy
+ “Mặc dù có kiểm tra bindingResult.hasErrors(), nhưng do BindingResult không đặt ngay sau @Valid
+ nên Spring không ghi nhận lỗi vào đó mà ném exception trực tiếp, dẫn đến lỗi 400 thay vì hiển thị lại form.”

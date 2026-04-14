@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 're'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+dependencies {
+
+    // Servlet
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // Spring MVC
+    implementation 'org.springframework:spring-webmvc:6.1.6'
+
+    // Thymeleaf
+    implementation 'org.thymeleaf:thymeleaf:3.1.3.RELEASE'
+    implementation 'org.thymeleaf:thymeleaf-spring6:3.1.3.RELEASE'
+    implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:3.3.0'
+
+    // Validation
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    implementation 'org.glassfish:jakarta.el:4.0.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+}
